@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFK Sundsvall P2012 - Sommarkalender 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro" aria-hidden="true">
+    <div class="intro-card">
+      <div class="intro-ball">⚽</div>
+      <div class="intro-kicker">IFK Sundsvall P2012</div>
+      <div class="intro-title">Sommarkalender 2026</div>
+      <div class="intro-subtitle">Njut av sommaren – men glöm inte bollen!</div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="calendar" aria-label="IFK Sundsvall P2012 Sommarkalender">
+      <img id="calendarImage" src="kalender.png" alt="Sommarkalender IFK Sundsvall P2012">
+    </div>
+  </main>
+
+  <div id="overlay" aria-hidden="true">
+    <section id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <button id="closeButton" aria-label="Stäng luckan">×</button>
+      <div id="popupTextArea">
+        <p id="popupKicker">IFK Sundsvall P2012</p>
+        <h2 id="popupTitle"></h2>
+        <p id="popupDate"></p>
+        <div id="popupContent"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

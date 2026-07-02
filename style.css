@@ -1,0 +1,150 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ifk-blue:#005BBB;--ifk-dark:#003D7A;--ifk-yellow:#FFD200}
+html,body{min-height:100%}
+body{
+  min-height:100vh;background:linear-gradient(180deg,#0074c8 0%,#003d7a 100%);
+  display:flex;justify-content:center;align-items:center;padding:18px;
+  font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
+}
+.container{width:100%;max-width:1050px}
+#calendar{position:relative;width:100%}
+#calendarImage{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 22px 55px rgba(0,0,0,.38);user-select:none}
+.door{
+  position:absolute;cursor:pointer;border:0;padding:0;margin:0;appearance:none;-webkit-appearance:none;
+  background:transparent;color:transparent;border-radius:20px;z-index:10;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.door:hover{background:rgba(255,255,255,.035);box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 18px rgba(0,91,187,.65);transform:translateY(-2px)}
+.door:focus-visible{outline:3px solid var(--ifk-yellow);outline-offset:3px}.door:active{transform:scale(.985)}
+.door.opened::after{content:"✓";position:absolute;right:9px;top:9px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ifk-blue);color:white;font-size:20px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#overlay{position:fixed;inset:0;display:none;justify-content:center;align-items:center;background:rgba(0,0,0,.66);backdrop-filter:blur(4px);z-index:9999;padding:10px}
+#overlay.show{display:flex}
+#popup{position:relative;width:min(94vw,700px);aspect-ratio:1174/1339;max-height:94vh;background-image:url("popup-background.png");background-size:contain;background-position:center;background-repeat:no-repeat;filter:drop-shadow(0 28px 60px rgba(0,0,0,.45));animation:popupIn .26s ease}
+#closeButton{position:absolute;top:7.4%;right:7.4%;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,61,122,.92);color:white;font-size:25px;line-height:34px;cursor:pointer;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+#closeButton:hover{background:#002f63;transform:scale(1.04)}
+#popupTextArea{position:absolute;left:23%;right:23%;top:29%;bottom:25%;color:#11335f;text-align:center;overflow:hidden;padding:0 6px}
+#popupKicker{color:var(--ifk-blue);text-transform:uppercase;letter-spacing:.075em;font-weight:800;font-size:clamp(10px,1.15vw,13px);margin-bottom:4px}
+#popupTitle{color:var(--ifk-blue);font-size:clamp(19px,2.55vw,29px);line-height:1.04;margin-bottom:4px}
+#popupDate{display:inline-block;color:#111;background:rgba(255,210,0,.88);padding:4px 14px;border-radius:999px;font-size:clamp(11px,1.45vw,15px);font-weight:900;margin:3px 0 8px}
+#popupContent{color:#202020;font-size:clamp(11px,1.38vw,16px);line-height:1.30;text-align:left;max-width:94%;margin:0 auto}
+#popupContent h3{color:var(--ifk-blue);font-size:1.08em;margin:6px 0 4px}#popupContent p{margin:4px 0}
+#popupContent ul{margin:5px 0 6px 1.1em}#popupContent li{margin:3px 0}
+#popupContent blockquote{margin:6px 0;padding:7px 10px;border-left:4px solid var(--ifk-yellow);background:rgba(255,244,207,.72);border-radius:8px;font-style:italic}
+@keyframes popupIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+#intro{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,rgba(0,116,200,.95),rgba(0,42,90,.98));animation:introOut .75s ease forwards;animation-delay:2.35s;pointer-events:none}
+.intro-card{text-align:center;color:white;padding:22px;animation:introPop 1s ease both}.intro-ball{font-size:48px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));animation:ballBounce 1.25s ease both}.intro-kicker{font-size:clamp(17px,3vw,28px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}.intro-title{font-size:clamp(32px,6vw,64px);font-weight:900;text-transform:uppercase;margin-top:8px;text-shadow:0 5px 18px rgba(0,0,0,.35)}.intro-subtitle{font-size:clamp(16px,2.5vw,25px);margin-top:10px;color:#fff3b0;font-style:italic}
+@keyframes introPop{from{opacity:0;transform:scale(.88) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes introOut{to{opacity:0;visibility:hidden}}@keyframes ballBounce{0%{transform:translateY(-40px) scale(.8);opacity:0}55%{transform:translateY(0) scale(1.05);opacity:1}72%{transform:translateY(-12px) scale(1)}100%{transform:translateY(0) scale(1)}}
+@media(max-width:650px){body{padding:8px}.door{border-radius:14px}.door.opened::after{width:24px;height:24px;font-size:16px;right:6px;top:6px}#overlay{padding:4px}#closeButton{width:31px;height:31px;font-size:23px;line-height:29px}#popup{width:98vw}#popupTextArea{left:21%;right:21%;top:29%;bottom:25%}#popupContent{font-size:clamp(10px,2.75vw,14px);line-height:1.24}#popupTitle{font-size:clamp(16px,4.7vw,23px)}}
+
+/* Konfetti och achievement för sista luckan */
+.confetti{
+  position:fixed;
+  top:-24px;
+  z-index:12000;
+  pointer-events:none;
+  border-radius:2px;
+  opacity:.95;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-30px) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(760deg);opacity:0}
+}
+.achievement{
+  position:fixed;
+  right:22px;
+  bottom:24px;
+  z-index:12500;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:min(92vw,340px);
+  padding:14px 18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#005BBB,#003D7A);
+  color:white;
+  box-shadow:0 18px 40px rgba(0,0,0,.38);
+  transform:translateY(28px) scale(.95);
+  opacity:0;
+  transition:.35s ease;
+  border:2px solid rgba(255,210,0,.8);
+}
+.achievement.show{transform:translateY(0) scale(1);opacity:1}
+.achievement-icon{font-size:34px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.achievement strong{font-size:18px}
+.achievement span{color:#fff3b0;font-weight:800}
+@media(max-width:650px){.achievement{right:10px;left:10px;bottom:12px;min-width:0}.achievement strong{font-size:16px}}
+
+
+/* V7: extra anpassning för sista luckan så texten får plats */
+#popup.final-door #popupTextArea{
+  top:27.5%;
+  bottom:19%;
+  left:21%;
+  right:21%;
+}
+#popup.final-door #popupTitle{
+  font-size:clamp(15px,2.0vw,22px);
+  margin-bottom:3px;
+}
+#popup.final-door #popupDate{
+  font-size:clamp(9px,1.15vw,13px);
+  margin:2px 0 5px;
+  padding:2px 10px;
+}
+#popup.final-door #popupContent{
+  font-size:clamp(9px,1.05vw,12px);
+  line-height:1.18;
+  max-width:94%;
+}
+#popup.final-door #popupContent h3{
+  margin:3px 0 2px;
+}
+#popup.final-door #popupContent p{
+  margin:2px 0;
+}
+#popup.final-door #popupContent ul{
+  margin:3px 0 4px 1.05em;
+}
+#popup.final-door #popupContent li{
+  margin:1px 0;
+}
+@media(max-width:650px){
+  #popup.final-door #popupTextArea{left:19%;right:19%;top:27.5%;bottom:18.5%}
+  #popup.final-door #popupContent{font-size:clamp(8px,2.2vw,11px);line-height:1.13}
+  #popup.final-door #popupTitle{font-size:clamp(13px,3.9vw,19px)}
+}
+
+
+/* FINAL: sista luckan använder färdig VM-final-popup som bild */
+#popup.final-door{
+  width:min(92vw,620px);
+  aspect-ratio:1024/1536;
+  max-height:94vh;
+  background-image:url("popup-final.png");
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+#popup.final-door #popupTextArea{display:none;}
+#popup.final-door #closeButton{
+  top:13.2%;
+  right:10.2%;
+  width:52px;
+  height:52px;
+  opacity:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.96);
+  color:#0d2f6d;
+  font-size:34px;
+  font-weight:900;
+  line-height:1;
+  box-shadow:0 5px 14px rgba(0,0,0,.28);
+  z-index:5;
+}
+@media(max-width:650px){
+  #popup.final-door{width:96vw;max-height:94vh;}
+  #popup.final-door #closeButton{top:13%;right:9.5%;width:44px;height:44px;font-size:30px;}
+}
